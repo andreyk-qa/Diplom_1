@@ -10,7 +10,6 @@ def mock_bun():
     bun.get_price.return_value = 100.0
     return bun
 
-
 @pytest.fixture
 def mock_ingredient_factory():
     def _factory(ingredient_type, name, price):
@@ -21,16 +20,13 @@ def mock_ingredient_factory():
         return ingredient
     return _factory
 
-
 @pytest.fixture
 def mock_ingredient_sauce(mock_ingredient_factory):
     return mock_ingredient_factory(INGREDIENT_TYPE_SAUCE, "hot sauce", 50.0)
 
-
 @pytest.fixture
 def mock_ingredient_filling(mock_ingredient_factory):
     return mock_ingredient_factory(INGREDIENT_TYPE_FILLING, "cutlet", 75.0)
-
 
 class TestBurger:
 
@@ -40,10 +36,12 @@ class TestBurger:
 
     def test_set_buns(self, burger, mock_bun):
         burger.set_buns(mock_bun)
+
         assert burger.bun == mock_bun
 
     def test_add_ingredient(self, burger, mock_ingredient_sauce):
         burger.add_ingredient(mock_ingredient_sauce)
+
         assert len(burger.ingredients) == 1
         assert burger.ingredients[0] == mock_ingredient_sauce
 
